@@ -482,7 +482,7 @@ public class SessionService {
     @Transactional(readOnly = true)
     public List<Session> getIncomingRequests(String mentorEmail) {
         User mentor = userRepository.findByEmail(mentorEmail).orElseThrow();
-        return sessionRepository.findByUserAndStatus(mentor.getId(), Session.SessionStatus.PENDING);
+        return sessionRepository.findByMentorIdAndStatusOrderByStartTimeAsc(mentor.getId(), Session.SessionStatus.PENDING);
     }
 
     @Transactional(rollbackFor = Exception.class)

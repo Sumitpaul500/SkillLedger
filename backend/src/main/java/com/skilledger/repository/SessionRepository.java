@@ -22,6 +22,8 @@ public interface SessionRepository extends JpaRepository<Session, UUID> {
     @Query("SELECT s FROM Session s WHERE (s.learner.id = :userId OR s.mentor.id = :userId) AND s.status = :status ORDER BY s.startTime ASC")
     List<Session> findByUserAndStatus(@Param("userId") UUID userId, @Param("status") Session.SessionStatus status);
 
+    List<Session> findByMentorIdAndStatusOrderByStartTimeAsc(UUID mentorId, Session.SessionStatus status);
+
     @Query("SELECT s FROM Session s WHERE s.learner.id = :learnerId AND s.status IN ('PENDING', 'ACCEPTED', 'CONFIRMED', 'RESCHEDULE_REQUESTED', 'IN_PROGRESS') AND s.startTime < :endTime AND s.endTime > :startTime")
     List<Session> findOverlappingLearnerSessions(@Param("learnerId") UUID learnerId, @Param("startTime") java.time.Instant startTime, @Param("endTime") java.time.Instant endTime);
 

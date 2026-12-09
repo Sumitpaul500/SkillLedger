@@ -409,6 +409,23 @@ export default function Sessions() {
                           </>
                         )}
 
+                        {session.status === 'PENDING' && !isLearner && (
+                          <>
+                            <button
+                              onClick={() => handleOpenActionModal(session, 'ACCEPT')}
+                              className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold flex items-center gap-1.5 shadow-md"
+                            >
+                              <CheckCircle2 className="w-4 h-4" /> Accept & Lock Slot
+                            </button>
+                            <button
+                              onClick={() => handleOpenActionModal(session, 'REJECT')}
+                              className="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-red-50 text-slate-700 dark:text-slate-300 hover:text-red-600 border border-slate-200 dark:border-slate-700 text-xs font-bold"
+                            >
+                              Decline
+                            </button>
+                          </>
+                        )}
+
                         {(session.status === 'CONFIRMED' || session.status === 'PENDING') && (
                           <button
                             onClick={() => handleOpenReschedule(session)}
