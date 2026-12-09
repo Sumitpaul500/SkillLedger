@@ -35,6 +35,10 @@ export default function Explore() {
 
   useEffect(() => {
     fetchMentors();
+    const interval = setInterval(() => {
+      fetchMentors(true);
+    }, 30000);
+    return () => clearInterval(interval);
   }, [selectedSkill, selectedCategory, searchQuery]);
 
   const fetchInitialData = async () => {
@@ -50,8 +54,8 @@ export default function Explore() {
     }
   };
 
-  const fetchMentors = async () => {
-    setLoading(true);
+  const fetchMentors = async (silent = false) => {
+    if (!silent) setLoading(true);
     try {
       let params = {};
       if (selectedCategory) params.categoryId = selectedCategory.id;

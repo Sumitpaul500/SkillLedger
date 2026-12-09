@@ -73,6 +73,24 @@ npm run dev
 
 ---
 
+## 🤝 Sharing with Friends / Multi-User Testing
+
+By default, running locally uses a **per-machine H2 file database** (`backend/data/skilledgerdb`), so each computer has its own separate database.  
+If you share this repo via GitHub and want **you and your friend on different computers** to see each other's profiles and book sessions together:
+
+1. Create a free shared PostgreSQL database (e.g., [Neon](https://neon.tech) or [Supabase](https://supabase.com)).
+2. Both you and your friend set the **same** database credentials in your `.env` (or environment variables):
+   ```env
+   DB_URL=jdbc:postgresql://<host>:5432/<dbname>?sslmode=require
+   DB_DRIVER=org.postgresql.Driver
+   DB_DIALECT=org.hibernate.dialect.PostgreSQLDialect
+   DB_USERNAME=<user>
+   DB_PASSWORD=<password>
+   ```
+3. Restart both backends. Also ensure the user has added at least one **Teach** skill in `/onboarding` or `/profile` so they appear in **Explore Mentors**.
+
+---
+
 ## 📧 Email Notifications Configuration
 
 SkillLedger sends real transactional emails for booking requests, acceptances, rejections, reschedules, cancellations, completions, and scheduled reminders (24h, 1h, 10m), with database-backed delivery logging (`email_logs`), deduplication, and automatic retries.
