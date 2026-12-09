@@ -18,14 +18,28 @@ public class JwtUtils {
 
     private static final Logger logger = LoggerFactory.getLogger(JwtUtils.class);
 
-    @Value("${app.jwt.secret}")
+    @Value("${app.jwt.secret:}")
     private String jwtSecret;
 
     @Value("${app.jwt.expiration-ms}")
     private long jwtExpirationMs;
 
+    private volatile SecretKey cachedKey;
+
     private SecretKey key() {
-        return Keys.hmacShaKeyFor(Decoders.BASE64.decode(jwtSecret));
+        if (cachedKey == null) {
+            synchronized (this) {
+                if (cachedKey == null) {
+                    if (jwtSecret != null && !jwtSecret.isBlank()) {
+                        cachedKey = Keys.hmacShaKeyFor(Decoders.BASE64.decode(jwtSecret));
+                    } else {
+                        logger.warn("JWT_SECRET is not set; using an ephemeral runtime signing key (set JWT_SECRET in production).");
+                        cachedKey = Jwts.SIG.HS384.key().build();
+                    }
+                }
+            }
+        }
+        return cachedKey;
     }
 
     public String generateToken(Authentication authentication) {
